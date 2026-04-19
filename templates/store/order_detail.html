@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Order Detail #{{ order.id }} - Wandlings{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+    <h2 style="text-transform: uppercase;">Order Detail #{{ order.id }}</h2>
+    <span class="badge {{ order.status }}" style="padding: 1rem 2rem; font-size: 1rem;">{{ order.get_status_display }}</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 4rem;">
+    <div>
+        <h3 style="margin-bottom: 1rem;">Items</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Size</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.size }}</td>
+                    <td>Rp {{ item.price|floatformat:0|intcomma }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>Rp {{ item.get_subtotal|floatformat:0|intcomma }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot style="border-top: 2px solid #000;">
+                <tr>
+                    <th colspan="4" style="text-align: right;">Subtotal</th>
+                    <th>Rp {{ order.get_subtotal|floatformat:0|intcomma }}</th>
+                </tr>
+                <tr>
+                    <th colspan="4" style="text-align: right;">Shipping ({{ order.distance }} KM)</th>
+                    <th>Rp {{ order.shipping_cost|floatformat:0|intcomma }}</th>
+                </tr>
+                <tr style="font-size: 1.2rem;">
+                    <th colspan="4" style="text-align: right;">TOTAL</th>
+                    <th>Rp {{ order.total_amount|floatformat:0|intcomma }}</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    
+    <div>
+        <div style="border: 1px solid var(--w-black); padding: 1.5rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem; border-bottom: 1px solid #eee;">Payment Info</h3>
+            <p><strong>Method:</strong> {{ order.payment_method.name }}</p>
+            <p style="font-size: 0.9rem; color: var(--w-gray-mid); margin-top: 0.5rem;">{{ order.payment_method.details }}</p>
+            
+            <div style="margin-top: 1.5rem; border-top: 1px dashed #ccc; pt-1rem;">
+                {% if "COD" in order.payment_method.name %}
+                    <p style="color: var(--w-black); font-weight: 600;">Metode COD: Silakan bayar saat kurir sampai.</p>
+                {% else %}
+                    {% if order.payment_receipt %}
+                        <p style="color: green; font-weight: 600;">Bukti pembayaran telah diupload.</p>
+                        <a href="{{ order.payment_receipt.url }}" target="_blank">
+                            <img src="{{ order.payment_receipt.url }}" style="max-width: 100%; margin-top: 1rem; border: 1px solid #eee;">
+                        </a>
+                    {% elif order.status == 'pending' %}
+                        <div style="background: #fdfdfd; padding: 1rem; margin-top: 1rem; border: 1px solid #eee;">
+                            <p style="font-weight: 700; margin-bottom: 0.5rem;">Upload Bukti Pembayaran:</p>
+                            <form method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="file" name="payment_receipt" required style="margin-bottom: 0.5rem; font-size: 0.8rem;">
+                                <button type="submit" class="btn btn-solid" style="width: 100%; padding: 0.5rem;">UPLOAD SEKARANG</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        
+        <div style="border: 1px solid var(--w-black); padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; border-bottom: 1px solid #eee;">Shipping Info</h3>
+            <p>{{ order.address|linebreaks }}</p>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">Jarak: {{ order.distance }} KM</p>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 3rem;">
+    <a href="/orders" class="btn">BACK TO ORDERS</a>
+</div>
+{% endblock %}

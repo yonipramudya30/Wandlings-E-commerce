@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Admin Inbox - Wandlings{% endblock %}
+{% block content %}
+<h2 style="text-transform: uppercase; margin-bottom: 2rem;">Customer Chats</h2>
+
+<div style="border: 1px solid var(--w-black);">
+    {% for user in users %}
+    <a href="{% url 'admin_chat_detail' user.id %}" style="display: block; padding: 1.5rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <span style="font-weight: 700; font-size: 1.1rem;">{{ user.username }}</span>
+            <p style="font-size: 0.8rem; color: var(--w-gray-mid);">Click to view conversation</p>
+        </div>
+        <span class="btn" style="padding: 0.5rem 1rem;">OPEN CHAT</span>
+    </a>
+    {% empty %}
+    <div style="padding: 3rem; text-align: center; color: var(--w-gray-mid);">
+        No customer chats available yet.
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="/dashboard" class="btn">BACK TO DASHBOARD</a>
+</div>
+{% endblock %}

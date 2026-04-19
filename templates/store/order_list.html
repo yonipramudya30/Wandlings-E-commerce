@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}My Orders - Wandlings{% endblock %}
+{% block content %}
+<h2 style="text-transform: uppercase; margin-bottom: 2rem;">My Orders</h2>
+
+{% if orders %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.created_at|date:"d M Y H:i" }}</td>
+            <td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td>
+            <td>Rp {{ order.total_amount|floatformat:0|intcomma }}</td>
+            <td><a href="{% url 'order_detail' order.id %}" class="btn" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">DETAILS</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You haven't placed any orders yet.</p>
+{% endif %}
+{% endblock %}

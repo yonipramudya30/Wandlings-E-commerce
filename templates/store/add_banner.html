@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Add Promo Banner - Wandlings{% endblock %}
+{% block content %}
+<div class="form-container" style="max-width: 600px; margin: 2rem auto; padding: 2.5rem; border: 1px solid #eee; background: #fff;">
+    <h2 style="text-transform: uppercase; margin-bottom: 2rem; letter-spacing: 2px;">Add Promo Banner</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem;">Banner Title</label>
+            <input type="text" name="title" class="form-control" placeholder="e.g. SUMMER COLLECTION 2024" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem;">Subtitle / Description</label>
+            <textarea name="subtitle" class="form-control" rows="3" placeholder="Brief campaign description..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem;">Banner Image (Recommended 1920x1080)</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" name="is_active" checked>
+                <span style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Set as Active Banner</span>
+            </label>
+            <p style="font-size: 0.75rem; color: #888; margin-top: 0.4rem;">Note: Marking this as active will deactivate other banners.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <a href="{% url 'dashboard' %}" class="btn" style="text-align: center; line-height: 2.5rem;">CANCEL</a>
+            <button type="submit" class="btn btn-solid">CREATE BANNER</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

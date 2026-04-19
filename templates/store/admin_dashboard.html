@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Admin Dashboard - Wandlings{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+    <h2 style="text-transform: uppercase;">Admin Dashboard</h2>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'admin_chat_list' %}" class="btn">💬 CHATS</a>
+        <a href="{% url 'add_banner' %}" class="btn">🖼️ ADD BANNER</a>
+        <a href="{% url 'add_product' %}" class="btn btn-solid">+ ADD PRODUCT</a>
+    </div>
+</div>
+
+<section style="margin-bottom: 4rem;">
+    <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--w-black); display: inline-block;">Promotional Banners</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Banner</th>
+                <th>Title & Subtitle</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for banner in banners %}
+            <tr>
+                <td style="width: 150px;">
+                    <img src="{{ banner.image.url }}" style="width: 140px; height: 80px; object-fit: cover;">
+                </td>
+                <td>
+                    <div style="font-weight: 700;">{{ banner.title }}</div>
+                    <div style="font-size: 0.85rem; color: #666;">{{ banner.subtitle|truncatechars:100 }}</div>
+                </td>
+                <td>
+                    {% if banner.is_active %}<span class="badge" style="background: #000; color: #fff;">ACTIVE</span>{% else %}<span class="badge" style="background: #eee; color: #666;">INACTIVE</span>{% endif %}
+                </td>
+                <td>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="{% url 'edit_banner' banner.id %}" style="text-decoration: underline; font-weight: 600;">Edit</a>
+                        <a href="{% url 'delete_banner' banner.id %}" style="text-decoration: underline; font-weight: 600; color: #ff3333;" onclick="return confirm('Delete this banner?')">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No banners created yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section style="margin-bottom: 4rem;">
+    <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--w-black); display: inline-block;">Manage Orders</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>Rp {{ order.total_amount|floatformat:0|intcomma }}</td>
+                <td>{{ order.created_at|date:"d/m/y H:i" }}</td>
+                <td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td>
+                <td>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <a href="{% url 'order_detail' order.id %}" class="btn" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">VIEW</a>
+                        {% if order.status == 'pending' or order.status == 'paid' %}
+                            <a href="{% url 'approve_order' order.id %}" class="btn" style="background: #000; color: #fff; padding: 0.2rem 0.6rem; font-size: 0.75rem;">APPROVE</a>
+                            <a href="{% url 'reject_order' order.id %}" class="btn" style="color: #ff3333; border-color: #ff3333; padding: 0.2rem 0.6rem; font-size: 0.75rem;">REJECT</a>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No orders yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--w-black); display: inline-block;">Product Inventory</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td style="width: 60px;">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" style="width: 50px; height: 50px; object-fit: cover; border: 1px solid #eee;">
+                    {% else %}
+                        <div style="width: 50px; height: 50px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👕</div>
+                    {% endif %}
+                </td>
+                <td>{{ product.name }}</td>
+                <td>Rp {{ product.price|floatformat:0|intcomma }}</td>
+                <td>
+                    <div style="font-weight: 700;">{{ product.total_stock }}</div>
+                    <div style="font-size: 0.75rem; color: #666;">
+                        {% for ps in product.sizes.all %}
+                            {{ ps.size }}:{{ ps.stock }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            No size data
+                        {% endfor %}
+                    </div>
+                </td>
+                <td>
+                    <a href="{% url 'edit_product' product.id %}" style="text-decoration: underline; font-weight: 600;">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block title %}Wandling - Premium Fashion{% endblock %}
+{% block content %}
+<div class="hero-landing" id="heroLanding" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 100; background: #000; overflow: hidden; transition: filter 0.4s ease;">
+    {% if banner %}
+        <img src="{{ banner.image.url }}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.7;">
+    {% else %}
+        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #111, #333);">
+            <h1 style="color: white; font-size: 5rem; letter-spacing: 10px;">WANDLING</h1>
+        </div>
+    {% endif %}
+
+    <div class="hero-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; padding: 2rem; background: rgba(0,0,0,0.3);">
+        <h1 style="font-size: 4.5rem; font-weight: 800; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 4px; animation: fadeInUp 1s ease-out;">
+            {% if banner %}{{ banner.title }}{% else %}NEW COLLECTION 2024{% endif %}
+        </h1>
+        <p style="font-size: 1.25rem; margin-bottom: 2.5rem; max-width: 600px; line-height: 1.6; opacity: 0.9; animation: fadeInUp 1.2s ease-out;">
+            {% if banner %}{{ banner.subtitle }}{% else %}Experience the blend of minimalistic design and premium quality.{% endif %}
+        </p>
+        
+        <div style="animation: fadeInUp 1.4s ease-out;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'home' %}" class="btn" style="padding: 1rem 3rem; background: white; color: black; border: none; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">
+                    SHOP CATALOG
+                </a>
+            {% else %}
+                <button onclick="openAuthModal('login')" class="btn" style="padding: 1rem 3rem; background: white; color: black; border: none; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;">
+                    GET STARTED
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="authModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(5px);">
+    <div class="auth-card" style="background: white; width: 100%; max-width: 420px; padding: 4rem 3rem; position: relative; transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); border: 1px solid #eee;">
+        <span class="close-modal" onclick="closeAuthModal()" style="position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; cursor: pointer; color: #ccc; transition: color 0.3s;">&times;</span>
+        
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: 6px; margin-bottom: 0.5rem; text-transform: uppercase;">WANDLINGS</h2>
+            <div style="width: 30px; height: 2px; background: #000; margin: 0 auto;"></div>
+        </div>
+
+        <div class="auth-tabs" style="display: flex; gap: 2rem; justify-content: center; margin-bottom: 2.5rem;">
+            <button onclick="switchTab('login')" id="loginTab" class="auth-tab active" style="border: none; background: none; font-weight: 600; cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; padding-bottom: 5px; color: #999;">LOGIN</button>
+            <button onclick="switchTab('register')" id="registerTab" class="auth-tab" style="border: none; background: none; font-weight: 600; cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; padding-bottom: 5px; color: #999;">REGISTER</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div id="login-error" style="background: #fff0f0; color: #cc0000; padding: 0.8rem; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center; display: none; border-left: 3px solid #cc0000;"></div>
+            <div style="margin-bottom: 1rem;">
+                <input type="text" name="username" placeholder="USERNAME" required style="width: 100%; padding: 1.2rem; border: 1px solid #eee; background: #fcfcfc; outline: none; transition: border-color 0.3s; font-size: 0.8rem; letter-spacing: 1px;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <input type="password" name="password" placeholder="PASSWORD" required style="width: 100%; padding: 1.2rem; border: 1px solid #eee; background: #fcfcfc; outline: none; transition: border-color 0.3s; font-size: 0.8rem; letter-spacing: 1px;">
+            </div>
+            <button type="submit" class="btn btn-solid" style="width: 100%; padding: 1.2rem; font-weight: 700; letter-spacing: 2px;">SIGN IN</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" method="POST" action="{% url 'register' %}" style="display: none;">
+            {% csrf_token %}
+            <div id="register-error" style="background: #fff0f0; color: #cc0000; padding: 0.8rem; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center; display: none; border-left: 3px solid #cc0000;"></div>
+            <div style="margin-bottom: 1rem;">
+                <input type="text" name="username" placeholder="USERNAME" required style="width: 100%; padding: 1.2rem; border: 1px solid #eee; background: #fcfcfc; outline: none; transition: border-color 0.3s; font-size: 0.8rem; letter-spacing: 1px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <input type="email" name="email" placeholder="EMAIL ADDRESS" required style="width: 100%; padding: 1.2rem; border: 1px solid #eee; background: #fcfcfc; outline: none; transition: border-color 0.3s; font-size: 0.8rem; letter-spacing: 1px;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <input type="password" name="password" placeholder="PASSWORD" required style="width: 100%; padding: 1.2rem; border: 1px solid #eee; background: #fcfcfc; outline: none; transition: border-color 0.3s; font-size: 0.8rem; letter-spacing: 1px;">
+            </div>
+            <button type="submit" class="btn btn-solid" style="width: 100%; padding: 1.2rem; font-weight: 700; letter-spacing: 2px;">CREATE ACCOUNT</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-landing .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+    }
+    .auth-tab.active { color: #000 !important; border-bottom: 2px solid #000 !important; }
+    .auth-modal-overlay.active { display: flex !important; opacity: 1 !important; }
+    .auth-modal-overlay.active .auth-card { transform: scale(1) !important; }
+    .blur-bg { filter: blur(8px) brightness(0.6); }
+    
+    .navbar { display: none !important; }
+    main { padding: 0 !important; max-width: 100% !important; margin: 0 !important; }
+</style>
+
+<script>
+    function openAuthModal(mode) {
+        const modal = document.getElementById('authModal');
+        const hero = document.getElementById('heroLanding');
+        modal.classList.add('active');
+        hero.classList.add('blur-bg');
+        switchTab(mode);
+    }
+
+    function closeAuthModal() {
+        const modal = document.getElementById('authModal');
+        const hero = document.getElementById('heroLanding');
+        modal.classList.remove('active');
+        hero.classList.remove('blur-bg');
+    }
+
+    function switchTab(mode) {
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+
+        if (mode === 'login') {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+        } else {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            loginTab.classList.remove('active');
+            registerTab.classList.add('active');
+        }
+    }
+
+    // AJAX Form Submission
+    async function handleAuthSubmit(e, formId, errorId) {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const errorDiv = document.getElementById(errorId);
+        
+        errorDiv.style.display = 'none';
+        
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                window.location.href = "{% url 'home' %}";
+            } else {
+                errorDiv.textContent = result.error || 'Something went wrong';
+                errorDiv.style.display = 'block';
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    document.getElementById('loginForm').onsubmit = (e) => handleAuthSubmit(e, 'loginForm', 'login-error');
+    document.getElementById('registerForm').onsubmit = (e) => handleAuthSubmit(e, 'registerForm', 'register-error');
+
+    // Close on overlay click
+    document.getElementById('authModal').onclick = function(e) {
+        if (e.target === this) closeAuthModal();
+    };
+</script>
+{% endblock %}

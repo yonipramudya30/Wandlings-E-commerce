@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Add Product - Wandlings{% endblock %}
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto; border: 1px solid var(--w-black); padding: 2rem;">
+    <h2 style="margin-bottom: 2rem; text-transform: uppercase;">Add New Product</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Thumbnail / Main Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+        </div>
+        <div class="form-group">
+            <label>Additional Images (Optional)</label>
+            <input type="file" name="additional_images" class="form-control" accept="image/*" multiple>
+            <small style="color: #666;">You can select multiple files.</small>
+        </div>
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Price (Rp)</label>
+            <input type="number" name="price" class="form-control" step="0.01" required>
+        </div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid #000; padding-top: 1rem; margin-bottom: 2rem;">
+            <label style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; display: block; margin-bottom: 1rem;">Setup Sizes & Stock</label>
+            <div id="size-container">
+                <div class="size-row" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <input type="text" name="sizes[]" placeholder="Size (e.g. S, M, L)" class="form-control" required>
+                    <input type="number" name="stocks[]" placeholder="Stock" class="form-control" required>
+                    <button type="button" class="btn" onclick="removeRow(this)" style="padding: 0 0.5rem; border-color: #ff3333; color: #ff3333;">&times;</button>
+                </div>
+            </div>
+            <button type="button" class="btn" onclick="addRow()" style="margin-top: 0.5rem; font-size: 0.75rem;">+ ADD ANOTHER SIZE</button>
+        </div>
+
+        <script>
+            function addRow() {
+                const container = document.getElementById('size-container');
+                const row = document.createElement('div');
+                row.className = 'size-row';
+                row.style = 'display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem;';
+                row.innerHTML = `
+                    <input type="text" name="sizes[]" placeholder="Size" class="form-control" required>
+                    <input type="number" name="stocks[]" placeholder="Stock" class="form-control" required>
+                    <button type="button" class="btn" onclick="removeRow(this)" style="padding: 0 0.5rem; border-color: #ff3333; color: #ff3333;">&times;</button>
+                `;
+                container.appendChild(row);
+            }
+            function removeRow(btn) {
+                const rows = document.querySelectorAll('.size-row');
+                if (rows.length > 1) {
+                    btn.parentElement.remove();
+                } else {
+                    alert("Minimal harus ada satu size.");
+                }
+            }
+        </script>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <a href="/dashboard" class="btn" style="flex: 1;">CANCEL</a>
+            <button type="submit" class="btn btn-solid" style="flex: 2;">SAVE PRODUCT</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

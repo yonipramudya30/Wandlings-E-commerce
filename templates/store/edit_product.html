@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Edit Product - Wandlings{% endblock %}
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto; border: 1px solid var(--w-black); padding: 2rem;">
+    <h2 style="margin-bottom: 2rem; text-transform: uppercase;">Edit Product: {{ product.name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% if product.image %}
+        <div style="margin-bottom: 1.5rem;">
+            <label>Current Image</label>
+            <div style="width: 150px; height: 150px; border: 1px solid #eee; margin-top: 0.5rem;">
+                <img src="{{ product.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="form-group">
+            <label>Change Main Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+        </div>
+
+        <div style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+            <label style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; display: block; margin-bottom: 1rem;">Additional Images</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                {% for img in product.images.all %}
+                <div style="position: relative; border: 1px solid #ddd; aspect-ratio: 1/1;">
+                    <img src="{{ img.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <label style="position: absolute; top: 2px; right: 2px; background: rgba(255,255,255,0.8); cursor: pointer; padding: 2px 5px; font-size: 10px; border: 1px solid #000;">
+                        <input type="checkbox" name="delete_images[]" value="{{ img.id }}" style="vertical-align: middle;"> DELETE
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                <label>Add More Images</label>
+                <input type="file" name="additional_images" class="form-control" accept="image/*" multiple>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" class="form-control" value="{{ product.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="4">{{ product.description }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Price (Rp)</label>
+            <input type="number" name="price" class="form-control" step="0.01" value="{{ product.price|stringformat:'.2f' }}" required>
+        </div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid #000; padding-top: 1rem; margin-bottom: 2rem;">
+            <label style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; display: block; margin-bottom: 1rem;">Manage Sizes & Stock</label>
+            <div id="size-container">
+                {% for ps in product.sizes.all %}
+                <div class="size-row" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <input type="text" name="sizes[]" value="{{ ps.size }}" placeholder="Size" class="form-control" required>
+                    <input type="number" name="stocks[]" value="{{ ps.stock }}" placeholder="Stock" class="form-control" required>
+                    <button type="button" class="btn" onclick="removeRow(this)" style="padding: 0 0.5rem; border-color: #ff3333; color: #ff3333;">&times;</button>
+                </div>
+                {% empty %}
+                <div class="size-row" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <input type="text" name="sizes[]" placeholder="Size (e.g. S, M, L)" class="form-control" required>
+                    <input type="number" name="stocks[]" placeholder="Stock" class="form-control" required>
+                    <button type="button" class="btn" onclick="removeRow(this)" style="padding: 0 0.5rem; border-color: #ff3333; color: #ff3333;">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="button" class="btn" onclick="addRow()" style="margin-top: 0.5rem; font-size: 0.75rem;">+ ADD ANOTHER SIZE</button>
+        </div>
+
+        <script>
+            function addRow() {
+                const container = document.getElementById('size-container');
+                const row = document.createElement('div');
+                row.className = 'size-row';
+                row.style = 'display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.5rem;';
+                row.innerHTML = `
+                    <input type="text" name="sizes[]" placeholder="Size" class="form-control" required>
+                    <input type="number" name="stocks[]" placeholder="Stock" class="form-control" required>
+                    <button type="button" class="btn" onclick="removeRow(this)" style="padding: 0 0.5rem; border-color: #ff3333; color: #ff3333;">&times;</button>
+                `;
+                container.appendChild(row);
+            }
+            function removeRow(btn) {
+                const rows = document.querySelectorAll('.size-row');
+                if (rows.length > 1) {
+                    btn.parentElement.remove();
+                } else {
+                    alert("Minimal harus ada satu size.");
+                }
+            }
+        </script>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <a href="/dashboard" class="btn" style="flex: 1;">CANCEL</a>
+            <button type="submit" class="btn btn-solid" style="flex: 2;">UPDATE PRODUCT</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

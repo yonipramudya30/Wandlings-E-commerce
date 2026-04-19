@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Wandlings.co - Marketplace{% endblock %}
+{% block content %}
+<header style="text-align: center; padding: 4rem 0;">
+    <h1 style="font-size: 3rem; text-transform: uppercase; letter-spacing: -0.05em;">Wandlings.co</h1>
+    <p style="color: var(--w-gray-mid);">Premium Clothing for the Bold.</p>
+</header>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-img-wrap">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div style="font-size: 5rem; color: #ccc;">👕</div>
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">{{ product.name }}</h3>
+            <p class="product-price">Rp {{ product.price|floatformat:0|intcomma }}</p>
+            <p style="font-size: 0.8rem; margin-bottom: 1rem;">Stock: {{ product.total_stock }}</p>
+            <div class="product-actions">
+                <a href="{% url 'product_detail' product.id %}" class="btn" style="width: 100%;">VIEW DETAIL</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
