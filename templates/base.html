@@ -46,6 +46,42 @@
         {% block content %}{% endblock %}
     </main>
 
+    <footer class="footer" style="text-align: center; background-color: #050505; color: white; padding: 5rem 5% 2rem; margin-top: 5rem;">
+        <div class="footer-content" style="display: flex; flex-direction: column; align-items: center; gap: 3rem; max-width: 800px; margin: 0 auto;">
+            <div class="footer-section" style="display: flex; flex-direction: column; align-items: center;">
+                <h2 class="brand" style="color: white; margin-bottom: 1.5rem; text-transform: uppercase; font-weight: 800; letter-spacing: -0.05em;">Wandlings.Co</h2>
+                <p style="color: #999; font-size: 0.9rem; line-height: 1.8;">Premium minimalistic clothing brand focusing on quality and contemporary design.</p>
+            </div>
+            
+            <div class="footer-section" style="display: flex; flex-direction: column; align-items: center;">
+                <h3 style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Get in Touch</h3>
+                <div class="footer-item" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 0.8rem;">
+                    <svg class="footer-icon" style="color: #999;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    <a href="https://instagram.com/wandlings.co" target="_blank" style="color: #999; text-decoration: none; font-size: 0.9rem;">@wandlings.co</a>
+                </div>
+                <div class="footer-item" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 0.8rem;">
+                    <svg class="footer-icon" style="color: #999;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <a href="mailto:wandlingsco@gmail.com" style="color: #999; text-decoration: none; font-size: 0.9rem;">wandlingsco@gmail.com</a>
+                </div>
+                <div class="footer-item" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 0.8rem;">
+                    <svg class="footer-icon" style="color: #999;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <a href="tel:089515167666" style="color: #999; text-decoration: none; font-size: 0.9rem;">089515167666</a>
+                </div>
+            </div>
+            
+            <div class="footer-section" style="display: flex; flex-direction: column; align-items: center;">
+                <h3 style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Visit Us</h3>
+                <div class="footer-item" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 0.8rem;">
+                    <svg class="footer-icon" style="color: #999;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span style="color: #999; font-size: 0.9rem;">Pamulang, Tangerang Selatan</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #333; text-align: center; font-size: 0.8rem; color: #999;">
+            <p>&copy; 2026 Wandlings.Co. All rights reserved.</p>
+        </div>
+    </footer>
+
     {% if request.user.is_authenticated and not request.user.is_staff %}
     <!-- Chat Widget for Users -->
     <div class="chat-widget" id="chatWidget">
