@@ -309,6 +309,17 @@ def reject_order(request, order_id):
     return redirect('dashboard')
 
 @login_required
+def delete_order(request, order_id):
+    if not request.user.is_staff:
+        return redirect('home')
+    if request.method == 'POST':
+        order = get_object_or_404(Order, id=order_id)
+        order_id_num = order.id
+        order.delete()
+        messages.success(request, f"Order #{order_id_num} deleted.")
+    return redirect('dashboard')
+
+@login_required
 def add_product(request):
     if not request.user.is_staff:
         return redirect('home')
@@ -378,3 +389,14 @@ def edit_product(request, product_id):
         return redirect('dashboard')
         
     return render(request, 'store/edit_product.html', {'product': product})
+
+@login_required
+def delete_product(request, product_id):
+    if not request.user.is_staff:
+        return redirect('home')
+    if request.method == 'POST':
+        product = get_object_or_404(Product, id=product_id)
+        product_name = product.name
+        product.delete()
+        messages.success(request, f"Product {product_name} deleted.")
+    return redirect('dashboard')

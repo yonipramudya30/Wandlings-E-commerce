@@ -5,7 +5,7 @@ import django
 # Add the project root to sys.path
 sys.path.append(os.getcwd())
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'wandlings.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'byeksentrik.settings')
 django.setup()
 
 from store.models import PaymentMethod

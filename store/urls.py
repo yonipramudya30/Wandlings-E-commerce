@@ -22,6 +22,7 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('dashboard/product/add/', views.add_product, name='add_product'),
     path('dashboard/product/edit/<int:product_id>/', views.edit_product, name='edit_product'),
+    path('dashboard/product/delete/<int:product_id>/', views.delete_product, name='delete_product'),
     
     # Banner Management
     path('dashboard/banner/add/', views.add_banner, name='add_banner'),
@@ -30,4 +31,5 @@ urlpatterns = [
     
     path('dashboard/order/<int:order_id>/approve/', views.approve_order, name='approve_order'),
     path('dashboard/order/<int:order_id>/reject/', views.reject_order, name='reject_order'),
+    path('dashboard/order/<int:order_id>/delete/', views.delete_order, name='delete_order'),
 ]
